@@ -7,7 +7,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import type { Message, User } from "@/lib/types";
 import { SendHorizonal } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { format } from "date-fns";
 
@@ -20,6 +20,11 @@ interface ConversationProps {
 export function Conversation({ messages: initialMessages, currentUser, otherUser }: ConversationProps) {
   const [messages, setMessages] = useState(initialMessages);
   const [newMessage, setNewMessage] = useState("");
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const handleSendMessage = (e: React.FormEvent) => {
     e.preventDefault();
@@ -96,18 +101,20 @@ export function Conversation({ messages: initialMessages, currentUser, otherUser
         </div>
       </ScrollArea>
       <div className="p-4 border-t bg-card">
-        <form onSubmit={handleSendMessage} className="relative">
-          <Input 
-            placeholder="Type a message..." 
-            className="pr-12"
-            value={newMessage}
-            onChange={(e) => setNewMessage(e.target.value)} 
-          />
-          <Button type="submit" size="icon" className="absolute top-1/2 right-1 -translate-y-1/2 h-8 w-8">
-            <SendHorizonal className="h-4 w-4" />
-            <span className="sr-only">Send Message</span>
-          </Button>
-        </form>
+        {isClient && (
+          <form onSubmit={handleSendMessage} className="relative">
+            <Input 
+              placeholder="Type a message..." 
+              className="pr-12"
+              value={newMessage}
+              onChange={(e) => setNewMessage(e.target.value)} 
+            />
+            <Button type="submit" size="icon" className="absolute top-1/2 right-1 -translate-y-1/2 h-8 w-8">
+              <SendHorizonal className="h-4 w-4" />
+              <span className="sr-only">Send Message</span>
+            </Button>
+          </form>
+        )}
       </div>
     </div>
   );
