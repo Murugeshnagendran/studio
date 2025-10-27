@@ -1,4 +1,4 @@
-import { ConnectAILogo } from "@/components/ConnectAILogo";
+import { SociogramLogo } from "@/components/SociogramLogo";
 import Link from "next/link";
 
 export default function AuthLayout({
@@ -11,8 +11,8 @@ export default function AuthLayout({
        <div className="w-full max-w-md">
         <div className="flex justify-center mb-6">
             <Link href="/" className="flex items-center gap-3">
-                <ConnectAILogo className="w-10 h-10 text-primary"/>
-                <h1 className="text-2xl font-headline font-bold">Connect AI</h1>
+                <SociogramLogo className="w-10 h-10 text-primary"/>
+                <h1 className="text-2xl font-headline font-bold">Sociogram</h1>
             </Link>
         </div>
         {children}

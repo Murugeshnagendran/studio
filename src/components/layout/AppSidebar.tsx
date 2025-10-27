@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Home, MessageSquare, User } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { ConnectAILogo } from "../ConnectAILogo";
+import { SociogramLogo } from "../SociogramLogo";
 import { useAuth } from "@/hooks/use-auth";
 import { cn } from "@/lib/utils";
 
@@ -22,8 +22,8 @@ export function AppSidebar() {
     <div className="flex h-full max-h-screen flex-col gap-2 bg-card">
       <div className="flex h-16 items-center border-b px-4 lg:h-[60px] lg:px-6">
         <Link href="/" className="flex items-center gap-2 font-semibold">
-          <ConnectAILogo className="h-6 w-6" />
-          <span className="font-headline">Connect AI</span>
+          <SociogramLogo className="h-6 w-6" />
+          <span className="font-headline">Sociogram</span>
         </Link>
       </div>
       <div className="flex-1">
